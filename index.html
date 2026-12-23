@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Sports Up knowledge quiz</title>
+<meta name="claude:search" content="A 25-question multiple-choice quiz on Sports Up Marketing: key terms, marketing metrics, services and operations. Each correct answer stays hidden until you pick one, then shows with a short explanation. Navy and gold scoreboard look with a running score, question map and final review. Also a training test or trivia game.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0a1430);--ink:light-dark(#0c1a3d,#eef2ff);--soft:light-dark(#4d5976,#aab6d6);--line:light-dark(#c3cbdd,#34446f);--card:light-dark(#f3f5fa,#13204a);--navy:light-dark(#0e1f4d,#050b1e);--gold:#ffbf2e;--ok:light-dark(#0b6b3a,#6fe0a0);--okbg:light-dark(#dff5e7,#0f3b30);--no:light-dark(#ad1f2d,#ff9ba3);--nobg:light-dark(#fde6e7,#48192f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Barlow,Arial,sans-serif;overflow-x:clip}
+h1,h2,b.n{font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-weight:700;line-height:1.08;margin:0}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+[hidden]{display:none!important}
+.in{max-width:860px;margin:auto;padding-inline:max(16px,4vw)}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+header{background:var(--navy);color:#fff;padding-block:24px 20px}
+.top{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:center;justify-content:space-between}
+h1{font-size:clamp(32px,6vw,46px)}
+.score{display:flex;gap:26px;margin:0}
+.score div{display:flex;flex-direction:column-reverse}
+.score dt{font-size:14px;color:#c6d0ec}
+.score dd{margin:0;font:700 42px/1 "Barlow Condensed","Arial Narrow",sans-serif;color:var(--gold);font-variant-numeric:tabular-nums}
+#map{display:grid;grid-template-columns:repeat(25,minmax(0,1fr));gap:4px;margin-top:18px}
+#map button{height:44px;padding:0;border:0;border-radius:4px;background:#2b3e75;color:#fff;font-size:14px;font-weight:600}
+#map .ok{background:#6fe0a0;color:#06281a}#map .no{background:#ff9ba3;color:#430a13}
+#map [aria-current]{box-shadow:0 0 0 3px var(--gold)}
+@media(max-width:760px){#map{grid-template-columns:repeat(13,minmax(0,1fr))}}
+@media(max-width:480px){#map{grid-template-columns:repeat(9,minmax(0,1fr))}}
+</style>
+<header><div class="in"><div class="top"><h1>Sports Up knowledge quiz</h1>
+<dl class="score"><div><dt>Correct</dt><dd id="right">0</dd></div><div><dt>Answered</dt><dd id="done">0</dd></div><div><dt>Questions</dt><dd>25</dd></div></dl></div>
+<nav id="map" aria-label="Questions"></nav></div></header>
+<style>
+main{padding-block:clamp(24px,4vw,44px) 64px}
+#sec{margin:0 0 6px;color:var(--soft);font-weight:500}
+h2{font-size:clamp(27px,4.6vw,38px);text-wrap:balance}
+h2:focus{outline:0}
+#opts{display:grid;gap:10px;margin:22px 0}
+#opts button{display:grid;grid-template-columns:36px minmax(0,1fr) auto;gap:14px;align-items:center;text-align:left;padding:13px 16px;min-height:60px;background:var(--card);border:2px solid var(--line);border-radius:8px}
+#opts button:enabled:hover{border-color:var(--ink)}
+#opts b.n{font-size:25px;text-align:center}
+#opts button:disabled{cursor:default;color:var(--soft)}
+#opts em{font-style:normal;font-weight:600;font-size:15px}
+#opts .ok:disabled{background:var(--okbg);border-color:var(--ok);color:var(--ink)}#opts .ok em{color:var(--ok)}
+#opts .no:disabled{background:var(--nobg);border-color:var(--no);color:var(--ink)}#opts .no em{color:var(--no)}
+#why{padding:16px 18px;border-radius:8px;background:var(--gold);color:#14204a}
+#why strong{display:block;font-size:19px}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.row button{min-height:48px;padding:0 22px;border-radius:8px;border:2px solid var(--line);background:none;font-weight:600}
+.row .go{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.row button:disabled{opacity:.45;cursor:default}
+#end ol{padding:0;list-style:none;margin:20px 0}
+#end li{padding:14px 0;border-top:1px solid var(--line)}
+#end li p{margin:3px 0}#end .y{color:var(--no)}#end .a{color:var(--ok);font-weight:600}
+</style>
+<main class="in">
+<section id="play"><p id="sec"></p><h2 id="q" tabindex="-1"></h2><div id="opts"></div>
+<div aria-live="polite"><div id="why" hidden></div><p id="hint">Pick an answer to reveal the correct one. Your first pick is final.</p></div>
+<div class="row"><button id="prev">Previous</button><button id="next" class="go"></button></div></section>
+<section id="end" hidden><h2 id="res" tabindex="-1"></h2><p id="sum"></p><div class="row"><button id="again" class="go">Start over</button><button id="back">Back to questions</button></div><ol id="miss"></ol></section>
+</main>
+<script>{
+// Each question: [section, question, [four options], index of the correct option (0-3), explanation]
+const S=['Key terms and core definitions','Marketing metrics and sponsor value','Core services and agency solutions','Program business and operations'];
+const Q=[
+[0,'What does CSF stand for in the Sports Up Marketing model?',['Corporate Sponsorship Fund','Combined Social Media Following','College Sports Federation','Campaign Strategy Framework'],1,'CSF is the Combined Social Media Following: a program’s whole audience treated as one number.'],
+[0,'How is a program’s Combined Social Media Following (CSF) calculated?',['By counting only the main school page followers','By adding up the cumulative following of every athlete, coach, team, and organization account','By multiplying ticket sales by student enrollment','By measuring total website visitors'],1,'Every athlete, coach, team and organization account counts, not just the main school page.'],
+[0,'In digital sports marketing, what are "Impressions"?',['The total number of unique account followers','Every time your content is seen by a viewer','The number of signed business contracts','The total revenue earned from gate sales'],1,'Each view counts as an impression, so one person can create several.'],
+[0,'What does the term NIL stand for?',['National Intercollegiate League','Name, Image, and Likeness','Net Impression Leverage','National Insurance Liability'],1,'NIL is Name, Image, and Likeness: what athletes can earn from through sponsorships and endorsements.'],
+[0,'What is a "Personalized Media Kit"?',['A physical binder with printed clippings','A live, sponsor-ready site featuring athlete or organization stats, audience demographics, highlights, and metrics','A legal contract signed between coaches and parents','A recorded audio interview'],1,'It is a live site that puts stats, audience, highlights and metrics in one place for sponsors.'],
+[0,'What is the primary function of an "Email Drip Campaign" in college recruiting?',['Sending a single mass email blast to all contacts at once','Sending a timed, automated sequence of emails to engage college coaches and schedule meetings','Emailing weekly score updates to parents','Sending monthly invoices to sponsors'],1,'A drip is a timed sequence, not one blast. The goal is to engage coaches and book meetings.'],
+[0,'What does the "Live Outreach Dashboard" track?',['Live game video streams','Email opens, brand replies, scheduled meetings, and deal statuses in real time','Gate ticket payments','Player report cards and grades'],1,'The "live" part is the outreach: opens, replies, meetings and deals as they happen.'],
+[1,'Why do corporate sponsors place greater value on Impressions over simple follower counts?',['Followers guarantee view counts','Impressions show true exposure and measure how many times content is actually seen','Impressions represent physical game attendance','Follower counts are required for legal compliance'],1,'A follower may never see a post. Impressions count the times content was actually seen.'],
+[1,'Which metric measures the percentage of viewers who actively interact with or respond to content?',['Engagement Rate','CSF Index','Conversion Limit','Headcount Ratio'],0,'Engagement Rate is the share of the audience that interacts, such as by liking, commenting or sharing.'],
+[1,'What does "Reach" quantify in performance reporting?',['Total posts published per month','The number of unique people who view the content','The physical distance between a school and a sponsor','Video clip length'],1,'Reach counts unique people. Impressions count total views, including repeats.'],
+[1,'Instead of relying solely on gate sales, how does Sports Up help athletic departments build reliable capital?',['By increasing student fees','By packaging combined program reach into a high-value corporate marketing asset','By reducing team travel budgets','By selling door-to-door raffle tickets'],1,'The program’s combined reach becomes something corporate sponsors will pay for.'],
+[1,'Which data point is highlighted up front in media kits sent to prospective sponsors?',['The athletic director\'s personal phone number','Impressions numbers demonstrating actual visual reach','Last season\'s win-loss record','Annual equipment costs'],1,'Impressions lead the kit because they show sponsors the exposure they would be buying.'],
+[2,'Which issue listed among the "10 Challenges Athletic Directors Face" highlights administrative overload?',['Lack of local stadium seating','Too much time spent on administration','Excessive NIL collective taxes','High ticket printing costs'],1,'Administrative overload is the challenge of too much time spent on administration.'],
+[2,'What service does Sports Up offer to break down game film play-by-play with annotations?',['Google My Business Optimization','Video Clipping Analysis & Overlay Marking','Custom Website Registration','High School Scholarship Drip'],1,'Clipping breaks the film into plays, and overlay marking adds the annotations.'],
+[2,'What feature gives college coaches and recruiters quick, trackable access to an athlete\'s profile?',['A paper flyer sent via postal mail','A "One-Link" URL or QR Code','A physical DVD disc','A faxed stat sheet'],1,'One link or scan opens the profile, and the visit can be tracked.'],
+[2,'How does Sports Up assist high school athletes with college recruiting?',['By guaranteeing D1 athletic scholarships to all players','By reaching out to college coaches across divisions with custom media kits and highlight reels','By hosting physical tryouts nationwide','By acting as licensed professional sports agents'],1,'Sports Up provides exposure to coaches. It does not guarantee scholarships or act as an agent.'],
+[2,'Which service improves a program\'s local search rankings and online credibility?',['Google My Business management','Roster Ticket Sales','State Budget Drip','Equipment Rental Services'],0,'A well-managed Google business listing helps a program show up, and look credible, in local searches.'],
+[2,'What type of media content is generated weekly to capture viewer attention on social feeds?',['Short-form highlight reels and branded graphics','Plain-text emails','Radio audio clips','Static PDF newsletters'],0,'Short reels and branded graphics are the visual formats made for social feeds.'],
+[2,'What is included in Sports Up’s "Social Media Management" service?',['Content creation, managed posting, community engagement, and performance reporting','Selling hardware devices to coaching staff','Managing personal email accounts for parents','Writing articles for local newspapers'],0,'The service runs from creating and posting content to engaging the community and reporting results.'],
+[3,'Does Sports Up Marketing operate as an individual player representation agency?',['Yes, it operates strictly as an athlete representation agency','No, it serves as a dedicated B2B marketing partner and sponsorship arm for athletic departments and programs','Yes, it negotiates professional sports contracts','No, it only handles ticket scanning at stadium gates'],1,'Sports Up is a marketing partner and sponsorship arm, not a player’s agent.'],
+[3,'Which college athletic divisions are included in Sports Up\'s recruiting coach database?',['NCAA Division 1 only','NCAA Division 1, Division 2, Division 3, and NAIA','Professional sports leagues only','High school freshman leagues only'],1,'The database covers all three NCAA divisions plus NAIA.'],
+[3,'What does the "Roster Individual NIL Package" provide for a team?',['Personalized media kits and targeted NIL outreach for every athlete on the roster','Free athletic shoes for all players','Automated academic grading software','Individual game tickets for family members'],0,'Every athlete on the roster gets a media kit and NIL outreach of their own.'],
+[3,'What potential strategic benefit could federal NIL standards offer to an agency like Sports Up?',['Eliminating social media marketing requirements','Facilitating nationwide expansion across all 50 states for corporate partnerships','Banning corporate sponsorships in high school sports','Capping student enrollment figures'],1,'One federal standard could make it simpler to work across all 50 states than separate state rules.'],
+[3,'How does Sports Up help athletic programs offset municipal and state budget cuts?',['By securing outside corporate sponsorships to fund uniforms, equipment, travel, and facility upgrades','By eliminating non-revenue sports programs','By charging student-athletes participation fees','By reducing coach salaries'],0,'Outside sponsorship money covers needs that public budgets no longer do.'],
+[3,'What overall objective does Sports Up prioritize in its marketing strategy?',['Focusing purely on vanity follower growth','Generating high impressions, measurable reach, and tangible corporate sponsor ROI','Maximizing retweets on personal coach accounts','Selling printed game programs at entry gates'],1,'The aim is measurable results for sponsors, not follower counts for their own sake.']];
+const $=i=>document.getElementById(i),K='sportsup-quiz-1',hot=window.claude?.hot;
+const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const mix=()=>{const a=[0,1,2,3];for(let i=3;i;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const fresh=()=>({at:0,end:false,pick:Q.map(()=>null),ord:Q.map(mix)});
+const good=s=>s&&s.pick?.length===Q.length&&s.ord?.length===Q.length;
+let s;
+const hit=i=>s.pick[i]===Q[i][3],did=i=>s.pick[i]!==null;
+function save(){try{localStorage.setItem(K,JSON.stringify(s))}catch{}hot?.snapshot?.(()=>s)}
+function draw(focus){
+  const n=s.pick.filter(p=>p!==null).length,r=Q.filter((_,i)=>hit(i)).length;
+  $('right').textContent=r;$('done').textContent=n;
+  $('map').innerHTML=Q.map((_,i)=>`<button data-i="${i}" class="${did(i)?hit(i)?'ok':'no':''}" ${!s.end&&i===s.at?'aria-current="step"':''} aria-label="Question ${i+1}, ${did(i)?hit(i)?'correct':'incorrect':'not answered'}">${i+1}</button>`).join('');
+  $('play').hidden=s.end;$('end').hidden=!s.end;
+  if(s.end){
+    $('res').textContent=`You got ${r} of ${Q.length} correct (${Math.round(r/Q.length*100)}%)`;
+    $('sum').textContent=r===Q.length?'A perfect score. Nothing to review.':'Here are the questions to review.';
+    $('miss').innerHTML=Q.map((q,i)=>hit(i)?'':`<li><strong>${i+1}. ${esc(q[1])}</strong><p class="y">You picked: ${esc(q[2][s.pick[i]])}</p><p class="a">Correct answer: ${esc(q[2][q[3]])}</p><p>${esc(q[4])}</p></li>`).join('');
+    if(focus)$('res').focus();
+  }else{
+    const i=s.at,q=Q[i],d=did(i);
+    $('sec').textContent=`Question ${i+1} of ${Q.length} · ${S[q[0]]}`;$('q').textContent=q[1];
+    $('opts').innerHTML=s.ord[i].map((o,k)=>{const c=!d?'':o===q[3]?'ok':o===s.pick[i]?'no':'';
+      return `<button data-o="${o}" class="${c}" ${d?'disabled':''}><b class="n">${'ABCD'[k]}</b><span>${esc(q[2][o])}</span><em>${c==='ok'?'Correct answer':c==='no'?'Your answer':''}</em></button>`}).join('');
+    $('why').hidden=!d;$('hint').hidden=d;
+    $('why').innerHTML=d?`<strong>${hit(i)?'Correct':'Not quite'}</strong>${esc(q[4])}`:'';
+    $('prev').disabled=!i;
+    $('next').textContent=n===Q.length?'See results':d?'Next question':'Skip for now';
+    if(focus)$('q').focus();
+  }
+  save();
+}
+function pick(o){if(s.end||did(s.at))return;s.pick[s.at]=o;draw();$('next').focus({preventScroll:true});$('why').scrollIntoView({block:'nearest'})}
+function next(){
+  if(s.pick.every(p=>p!==null))s.end=true;
+  else{let i=s.at;do i=(i+1)%Q.length;while(did(i));s.at=i}
+  draw(true);scrollTo(0,0)}
+$('opts').onclick=e=>{const b=e.target.closest('button');if(b)pick(+b.dataset.o)};
+$('map').onclick=e=>{const b=e.target.closest('button');if(b){s.at=+b.dataset.i;s.end=false;draw(true)}};
+$('next').onclick=next;$('prev').onclick=()=>{s.at--;draw(true)};
+$('back').onclick=()=>{s.end=false;draw(true)};
+$('again').onclick=()=>{s=fresh();draw(true);scrollTo(0,0)};
+addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey||s.end)return;const k='abcd'.indexOf(e.key.toLowerCase());if(k>=0&&e.key.length===1)pick(s.ord[s.at][k])});
+const start=d=>{let o=null;try{o=JSON.parse(localStorage.getItem(K))}catch{}s=good(d)?d:good(o)?o:fresh();draw()};
+hot?.ready?hot.ready(start):start(hot?.data);
+}</script></body></html>
